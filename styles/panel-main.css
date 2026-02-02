@@ -1,0 +1,187 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+:root {
+    --bg-main: linear-gradient(
+        to top right in oklch,
+        oklch(0.37 0.18 314.91) -16%, 
+        oklch(0% 0 0) 74%
+        );
+        
+    --text-neon: oklch(85% 0.12 200);
+    --glow-color: oklch(70% 0.25 200 / 0.5);
+    --text-waiting: oklch(80% 0.1 250);
+    --glow-waiting: oklch(65% 0.2 250 / 0.4);
+    --text-done: oklch(85% 0.15 245);
+    --glow-done: oklch(70% 0.25 245 / 0.4);
+    --brand-yellow: oklch(85% 0.2 90);
+    --white: oklch(100% 0 0);
+
+    --spacing-s: 0.5rem;
+    --spacing-m: 1.5rem;
+    --spacing-l: 3rem;
+
+    --radius-m: 12px;
+    --transition-fast: 0.2s ease;
+
+    --neon-intensity: 1;
+}
+
+.dashboard {
+    display: grid;
+    grid-template: 
+        "header header" 72px
+        "side main" 1fr
+        "footer footer" 48px
+        / 260px 1fr;
+        
+        min-block-size: 100dvh;
+
+        background-color: oklch(0% 0 0);
+        background-image: var(--bg-main);
+
+        color: var(--text-neon);
+        text-shadow: 
+            0 0 5px var(--glow-color),
+            0 0 15px var(--glow-color);
+        font-family: 'Inter', system-ui, sans-serif;
+        overflow: hidden;
+}
+
+.main-header {
+    grid-area: header;
+    background-color: oklch(15% 0.05 314 / 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: var(--spacing-m);
+    border-block-end: 1px solid var(--glow-color);
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.logo span { color: var(--brand-yellow); text-shadow: none;}
+
+.user-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-m);
+}
+
+.avatar {
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: 50%;
+    background-color: var(--text-neon);
+    position: relative;
+    box-shadow: 0 0 10px var(--text-neon);
+}
+
+.avatar::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: 12px;
+    block-size: 12px;
+    background-color: oklch(70% 0.3 140);
+    border: 2px solid oklch(0% 0 0);
+    border-radius: 50%;
+}
+
+.sidebar {
+    grid-area: side;
+    background-color: oklch(5% 0.02 314 / 0.5);
+    border-inline-end: 1px solid oklch(20% 0.1 200 / 0.3);
+    padding-block: var(--spacing-m);
+}
+
+.nav-list { list-style: none; }
+.nav-list li {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+.nav-list li:hover, .nav-list li:active {
+    background-color: oklch(20% 0.1 200 / 0.4);
+    color: var(--brand-yellow);
+    box-shadow: inset 4px 0 0 var(--brand-yellow);
+}
+
+.content {
+    grid-area: main;
+    padding: var(--spacing-l);
+    overflow-y: auto;
+}
+
+.parcel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-m);
+    margin-block-start: var(--spacing-m);
+}
+
+.card {
+    background-color: oklch(10% 0.02 250 / 0.6);
+    border: 1px solid var(--glow-color);
+    padding: var(--spacing-m);
+    border-radius: var(--radius-m);
+    backdrop-filter: blur(12px);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+@keyframes universal-neon {
+    0%, 100% {
+        text-shadow:
+            0 0 8px var(--glow-color),
+            0 0 16px var(--glow-color);
+        opacity: 1;
+        filter: brightness(1.1);
+    }
+    45% {
+        text-shadow:
+            0 0 4px var(--glow-color),
+            0 0 10px var(--glow-color);
+        opacity: 0.85;
+        filter: brightness(0.9);
+    }
+    50% {
+        opacity: 0.7;
+        text-shadow: none;
+    }
+}
+
+.card-status {
+    display: inline-block;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: universal-neon 6s ease-in-out infinite;
+    will-change: text-shadow, opacity, filter;
+}
+
+.card:nth-child(2) .card-status { animation-delay: -2s; }
+.card:nth-child(3) .card-status { animation-delay: -4s; }
+
+.main-footer {
+    grid-area: footer;
+    display: grid;
+    place-items: center;
+    background-color: oklch(5% 0 0);
+    font-size: 0.75rem;
+    border-block-start: 1px solid var(--glow-color);
+}
